@@ -78,6 +78,7 @@ if exist "$(TargetDir)$(TargetName).pdb" xcopy /y "$(TargetDir)$(TargetName).pdb
   </PropertyGroup>
   <PropertyGroup>
     <PreBuildEvent>if exist "C:\Micros\Simphony\WebServer\wwwroot\EGateway\Handlers\ExtensionApplications\VneSimphonyConnector\VneSimphonyConnector.dll" attrib -R "C:\Micros\Simphony\WebServer\wwwroot\EGateway\Handlers\ExtensionApplications\VneSimphonyConnector\VneSimphonyConnector.dll"
-if exist "C:\Micros\Simphony\WebServer\wwwroot\EGateway\Handlers\ExtensionApplications\VneSimphonyConnector\VneSimphonyConnector.pdb" attrib -R "C:\Micros\Simphony\WebServer\wwwroot\EGateway\Handlers\ExtensionApplications\VneSimphonyConnector\VneSimphonyConnector.pdb"</PreBuildEvent>
+if exist "C:\Micros\Simphony\WebServer\wwwroot\EGateway\Handlers\ExtensionApplications\VneSimphonyConnector\VneSimphonyConnector.pdb" attrib -R "C:\Micros\Simphony\WebServer\wwwroot\EGateway\Handlers\ExtensionApplications\VneSimphonyConnector\VneSimphonyConnector.pdb"
+powershell -NoProfile -ExecutionPolicy Bypass -Command "$f='$(ProjectDir)AssemblyInfo.cs'; $c=Get-Content $f -Raw; $c=[regex]::Replace($c, 'AssemblyFileVersion\(\"(\d+)\.(\d+)\.(\d+)\.(\d+)\"\)', { param($m) 'AssemblyFileVersion(\"' + $m.Groups[1].Value + '.' + $m.Groups[2].Value + '.' + $m.Groups[3].Value + '.' + ([int]$m.Groups[4].Value + 1) + '\")' }); Set-Content $f $c -NoNewline"</PreBuildEvent>
   </PropertyGroup>
 </Project>
